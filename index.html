@@ -28,10 +28,57 @@
 <!--AQUI LA VISTA VA A DIBUJAR LAS TARJETAS-->
 <div id="resultado-container"></div>
 
+<!-- MODAL RESERVA -->
+<div id="modal-reserva" class="modal-overlay">
+    <div class="modal-contenido">
+        <button id="btn-cerrar-modal" class="btn-cerrar">X</button>
+
+        <h3>Confirmar Reserva</h3>
+
+<!--RESUMEN-->
+        <div class="resumen">
+            <div class="resumen-fila">
+                <span>Habitacion</span>
+                <span id="resumen-habitacion"></span>
+            </div>
+            <div class="resumen-fila">
+                <span>Tipo</span>
+                <span id="resumen-tipo"></span>
+            </div>
+            <div class="resumen-fila">
+                <span>Fecha Ingreso</span>
+                <span id="resumen-fecha"></span>
+            </div>
+            <div class="resumen-fila">
+                <span>Hora Ingreso</span>
+                <span id="resumen-hora-ingreso"></span>
+            </div>
+            <div class="resumen-fila">
+                <span>Hora Salida</span>
+                <span id="resumen-hora-salida"></span>
+            </div>
+            <div class="resumen-fila">
+                <span>Total</span>
+                <span id="resumen-precio"></span>
+            </div>
+        </div>
+        <!-- FORMULARIO -->
+        <div id="form-reserva">
+            <p id="error-reserva" class="error"></p>
+            <input type="text" id="input-ci" placeholder="CI del huesped" />
+            <input type="text" id="input-nombre" placeholder="Nombre completo" />
+            <button id="btn-confirmar">Confirmar reserva</button>
+        </div>
+    </div>
+</div>
+
 <!--SE CARGAN EN ESTE ORDEN EXACTO-->
+<script src="models/Reserva.js"></script>
 <script src="models/Habitacion.js"></script>
 <script src="views/DisponibilidadView.js"></script>
+<script src="views/ReservaView.js"></script>
 <script src="controllers/DisponibilidadController.js"></script>
+<script src="controllers/ReservaController.js"></script>
 
 </body>
 </html>

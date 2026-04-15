@@ -43,6 +43,22 @@ class DisponibilidadView {
             `;
 
             this.resultadoContainer.appendChild(card);
+
+            //Conectar el boton Reservar
+            card.querySelector(".btn-reservar").addEventListener("click", (e) => {
+                const btn = e.target;
+                const habitacion = new Habitacion(
+                    btn.dataset.id,
+                    btn.dataset.numero,
+                    btn.dataset.tipo,
+                    "Disponible",
+                    btn.dataset.precio
+                );
+                const fecha = document.getElementById("fecha-input").value;
+                document.dispatchEvent(new CustomEvent("abrirReserva", {
+                    detail: {habitacion, fecha}
+                }));
+            });
         });
     }
 
